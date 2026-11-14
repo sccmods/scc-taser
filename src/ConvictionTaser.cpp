@@ -23,7 +23,7 @@
 //     EMPSound (+0x710, Play_PHYS_Medium_Light_Destruction); ImpactSound swaps it for that one call.
 // Semi-auto: a dart needs the trigger flag to have been seen clear by the engine tick since the last dart.
 // Sounds are DareStudio events found with StaticFindObject and played with the actor's PlaySound (vtable
-// +0x320), as ConvictionWhistle does. PlaySound is not an AI noise event. The empty click is the current gun's
+// +0x320). PlaySound is not an AI noise event. The empty click is the current gun's
 // m_sEmptyClip: its offset is found once by scanning the weapon for any of the guns' known empty-clip sounds.
 //
 // Not while paused or dead, and never in a networked session (lockstep: a dart only one peer fires desyncs
