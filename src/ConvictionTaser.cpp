@@ -37,6 +37,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <share.h>
+#include <initializer_list>
 #define SCC_LOG_LOCK  // Log() serialises on g_logLock
 #include "scc.h"
 
@@ -345,6 +346,17 @@ void* EmptySound(BYTE* weapon) {
     return g_sndEmptyFixed.Get();
 }
 
+// A map load may unload sound objects: look them up again (the empty-clip field offset stays).
+DWORD g_soundGen = 0;
+
+void ForgetSoundsOnMapLoad() {
+    DWORD gen = scc::LevelGen();
+    if (gen == g_soundGen) return;
+    g_soundGen = gen;
+    for (SoundRef* r : {&g_sndFire, &g_sndImpact, &g_sndOn, &g_sndOff, &g_sndEmptyFixed}) r->obj = nullptr;
+    memset(g_clipObjs, 0, sizeof(g_clipObjs));
+}
+
 // ---------------------------------------------------------------------------------------------
 // State (game thread only)
 // ---------------------------------------------------------------------------------------------
@@ -530,6 +542,7 @@ BYTE* LocalPawn(BYTE* eng) {
 }
 
 void Update(BYTE* eng) {
+    ForgetSoundsOnMapLoad();
     float now = GameTime();
     bool timeRuns = now >= 0.0f && g_lastTime >= 0.0f && now != g_lastTime;
     g_lastTime = now;
@@ -685,10 +698,13 @@ bool Install() {
 // Re-reads this mod's INI and applies every setting that can change while the game runs.
 // Called by Conviction.Sync on the game thread, outside a running co-op match. Returns 1.
 // Every setting is read from g_cfg on the game thread; the sound objects are looked up again.
+// A key rebound while the new one is held down doesn't fire until it is pressed again.
 extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     if (!g_dir[0]) return 1;  // not loaded into the game
+    int oldKey = g_cfg.key;
     LoadConfig();
     BindSounds();
+    if (g_cfg.key != oldKey) g_prevKey = GameIsForeground() && g_cfg.key && (GetAsyncKeyState(g_cfg.key) & 0x8000);
     Log("Settings reloaded (Conviction.Sync): Taser=0x%X Modifier=0x%X OffSeconds=%.1f CooldownMs=%d AlertGuards=%d",
         g_cfg.key, g_cfg.modifier, g_cfg.offSeconds, g_cfg.cooldownMs, g_cfg.alertGuards);
     Log("Sounds: Fire=%s Impact=%s On=%s Off=%s Empty=%s", g_cfg.fireSound, g_cfg.impactSound, g_cfg.onSound,
@@ -719,6 +735,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
+    scc::InstallLevelGen();
     Log("Hooks installed");
     return TRUE;
 }
