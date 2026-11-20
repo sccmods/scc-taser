@@ -1,0 +1,562 @@
+# ConvictionTaser: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=TASER
+fr=TASER
+it=TASER
+de=TASER
+es=TÁSER
+nb=TASER
+nl=TASER
+sv=TASER
+da=TASER
+ru=ТАЗЕР
+uk=ТЕЙЗЕР
+zh=电击枪
+ar=الصاعق
+
+en=A key that switches your gun to taser darts: a dart shorts out the light it hits for a while.
+fr=Une touche qui passe votre arme en fléchettes taser : une fléchette court-circuite un moment la lumière qu'elle touche.
+it=Un tasto che passa l'arma ai dardi taser: un dardo manda in corto per un po' la luce che colpisce.
+de=Eine Taste schaltet deine Waffe auf Taser-Pfeile: Ein Pfeil legt das getroffene Licht eine Weile lahm.
+es=Una tecla que cambia tu arma a dardos táser: un dardo funde durante un rato la luz en la que impacta.
+nb=En tast som bytter våpenet ditt til taserpiler: en pil kortslutter lyset den treffer en stund.
+nl=Een toets die je wapen omzet naar taserpijltjes: een pijltje laat de lamp die het raakt een tijd kortsluiten.
+sv=En tangent som växlar ditt vapen till taserpilar: en pil kortsluter lampan den träffar en stund.
+da=En tast, der skifter dit våben til taserpile: en pil kortslutter det lys, den rammer, i et stykke tid.
+ru=Клавиша переводит оружие на дротики тазера: дротик на время замыкает лампу, в которую попал.
+uk=Клавіша перемикає зброю на дротики тейзера: дротик на певний час замикає лампу, в яку влучив.
+zh=一个将枪切换为电击飞镖的按键：飞镖击中灯具会使其短路一段时间。
+ar=مفتاح يحول سلاحك إلى سهام الصاعق: السهم يعطل الضوء الذي يصيبه لفترة.
+
+en=SHORT
+fr=COURT
+it=BREVE
+de=KURZ
+es=CORTO
+nb=KORT
+nl=KORT
+sv=KORT
+da=KORT
+ru=КОРОТКИЙ
+uk=КОРОТКИЙ
+zh=短时
+ar=قصير
+
+en=Lights go dark for 5 s, slow recharge.
+fr=Lumières éteintes 5 s, recharge lente.
+it=Luci spente per 5 s, ricarica lenta.
+de=Lichter 5 s aus, langsames Aufladen.
+es=Las luces se apagan durante 5 s, recarga lenta.
+nb=Lysene slukkes i 5 s, langsom opplading.
+nl=Lampen gaan 5 s uit, traag opladen.
+sv=Lampor slocknar i 5 s, långsam uppladdning.
+da=Lys slukker i 5 s, langsom genopladning.
+ru=Лампы гаснут на 5 s, медленная перезарядка.
+uk=Лампи гаснуть на 5 s, повільна перезарядка.
+zh=灯熄灭 5 秒，充能较慢。
+ar=تنطفئ الأضواء 5 s، وشحن بطيء.
+
+en=BALANCED
+fr=ÉQUILIBRÉ
+it=BILANCIATO
+de=AUSGEWOGEN
+es=EQUILIBRADO
+nb=BALANSERT
+nl=GEBALANCEERD
+sv=BALANSERAD
+da=BALANCERET
+ru=СБАЛАНСИРОВАННЫЙ
+uk=ЗБАЛАНСОВАНИЙ
+zh=均衡
+ar=متوازن
+
+en=10 s dark, 3 s recharge.
+fr=10 s éteintes, 3 s de recharge.
+it=10 s spente, 3 s di ricarica.
+de=10 s dunkel, 3 s Aufladen.
+es=10 s apagadas, 3 s de recarga.
+nb=10 s mørkt, 3 s opplading.
+nl=10 s donker, 3 s opladen.
+sv=10 s mörkt, 3 s uppladdning.
+da=10 s mørke, 3 s genopladning.
+ru=10 s темноты, перезарядка 3 s.
+uk=10 s темряви, 3 s перезарядки.
+zh=熄灭 10 秒，充能 3 秒。
+ar=انطفاء 10 s، وشحن 3 s.
+
+en=LONG
+fr=LONG
+it=LUNGO
+de=LANG
+es=LARGO
+nb=LANG
+nl=LANG
+sv=LÅNG
+da=LANG
+ru=ДОЛГИЙ
+uk=ДОВГИЙ
+zh=长时
+ar=طويل
+
+en=30 s dark, quick recharge.
+fr=30 s éteintes, recharge rapide.
+it=30 s spente, ricarica rapida.
+de=30 s dunkel, schnelles Aufladen.
+es=30 s apagadas, recarga rápida.
+nb=30 s mørkt, rask opplading.
+nl=30 s donker, snel opladen.
+sv=30 s mörkt, snabb uppladdning.
+da=30 s mørke, hurtig genopladning.
+ru=30 s темноты, быстрая перезарядка.
+uk=30 s темряви, швидка перезарядка.
+zh=熄灭 30 秒，充能较快。
+ar=انطفاء 30 s، وشحن سريع.
+
+en=OPTIONS
+fr=OPTIONS
+it=OPZIONI
+de=OPTIONEN
+es=OPCIONES
+nb=ALTERNATIVER
+nl=OPTIES
+sv=ALTERNATIV
+da=INDSTILLINGER
+ru=ПАРАМЕТРЫ
+uk=ПАРАМЕТРИ
+zh=选项
+ar=الخيارات
+
+en=SOUNDS
+fr=SONS
+it=SUONI
+de=TÖNE
+es=SONIDOS
+nb=LYDER
+nl=GELUIDEN
+sv=LJUD
+da=LYDE
+ru=ЗВУКИ
+uk=ЗВУКИ
+zh=音效
+ar=الأصوات
+
+en=TASER KEY
+fr=TOUCHE TASER
+it=TASTO TASER
+de=TASER-TASTE
+es=TECLA TÁSER
+nb=TASER-TAST
+nl=TOETS TASER
+sv=TANGENT: TASER
+da=TASER-TAST
+ru=КЛАВИША ТАЗЕРА
+uk=КЛАВІША ТЕЙЗЕРА
+zh=电击枪键
+ar=مفتاح الصاعق
+
+en=Press in game to switch taser mode on or off.
+fr=En jeu, active ou désactive le mode taser.
+it=Premi in gioco per attivare o disattivare la modalità taser.
+de=Im Spiel drücken, um den Taser-Modus ein- oder auszuschalten.
+es=Púlsala en la partida para activar o desactivar el modo táser.
+nb=Trykk i spillet for å slå tasermodus av eller på.
+nl=Druk in de game om de tasermodus aan of uit te zetten.
+sv=Tryck i spelet för att slå på eller av taserläget.
+da=Tryk i spillet for at slå tasertilstand til eller fra.
+ru=Нажмите в игре, чтобы включить или выключить режим тазера.
+uk=Натисніть у грі, щоб увімкнути чи вимкнути режим тейзера.
+zh=游戏中按下以开关电击模式。
+ar=اضغط أثناء اللعب لتشغيل وضع الصاعق أو إيقافه.
+
+en=HOLD WITH
+fr=MAINTENIR AVEC
+it=TIENI PREMUTO
+de=ZUSATZTASTE
+es=MANTENER CON
+nb=HOLD SAMMEN MED
+nl=INGEDRUKT MET
+sv=HÅLL SAMTIDIGT
+da=HOLD SAMMEN MED
+ru=УДЕРЖИВАТЬ С
+uk=УТРИМУВАТИ З
+zh=组合键
+ar=مع الضغط على
+
+en=NONE
+fr=AUCUNE
+it=NESSUNO
+de=KEINE
+es=NINGUNA
+nb=INGEN
+nl=GEEN
+sv=INGEN
+da=INGEN
+ru=НЕТ
+uk=НЕМАЄ
+zh=无
+ar=بلا
+
+en=CTRL
+fr=CTRL
+it=CTRL
+de=CTRL
+es=CTRL
+nb=CTRL
+nl=CTRL
+sv=CTRL
+da=CTRL
+ru=CTRL
+uk=CTRL
+zh=CTRL
+ar=CTRL
+
+en=SHIFT
+fr=SHIFT
+it=SHIFT
+de=SHIFT
+es=MAYÚS
+nb=SHIFT
+nl=SHIFT
+sv=SHIFT
+da=SHIFT
+ru=SHIFT
+uk=SHIFT
+zh=SHIFT
+ar=SHIFT
+
+en=ALT
+fr=ALT
+it=ALT
+de=ALT
+es=ALT
+nb=ALT
+nl=ALT
+sv=ALT
+da=ALT
+ru=ALT
+uk=ALT
+zh=ALT
+ar=ALT
+
+en=LEFT CTRL
+fr=CTRL GAUCHE
+it=CTRL SINISTRO
+de=CTRL LINKS
+es=CTRL IZQ.
+nb=VENSTRE CTRL
+nl=LINKER CTRL
+sv=VÄNSTER CTRL
+da=VENSTRE CTRL
+ru=ЛЕВЫЙ CTRL
+uk=ЛІВИЙ CTRL
+zh=左 CTRL
+ar=CTRL الأيسر
+
+en=RIGHT CTRL
+fr=CTRL DROIT
+it=CTRL DESTRO
+de=CTRL RECHTS
+es=CTRL DER.
+nb=HØYRE CTRL
+nl=RECHTER CTRL
+sv=HÖGER CTRL
+da=HØJRE CTRL
+ru=ПРАВЫЙ CTRL
+uk=ПРАВИЙ CTRL
+zh=右 CTRL
+ar=CTRL الأيمن
+
+en=LEFT SHIFT
+fr=SHIFT GAUCHE
+it=SHIFT SINISTRO
+de=SHIFT LINKS
+es=MAYÚS IZQ.
+nb=VENSTRE SHIFT
+nl=LINKER SHIFT
+sv=VÄNSTER SHIFT
+da=VENSTRE SHIFT
+ru=ЛЕВЫЙ SHIFT
+uk=ЛІВИЙ SHIFT
+zh=左 SHIFT
+ar=SHIFT الأيسر
+
+en=RIGHT SHIFT
+fr=SHIFT DROIT
+it=SHIFT DESTRO
+de=SHIFT RECHTS
+es=MAYÚS DER.
+nb=HØYRE SHIFT
+nl=RECHTER SHIFT
+sv=HÖGER SHIFT
+da=HØJRE SHIFT
+ru=ПРАВЫЙ SHIFT
+uk=ПРАВИЙ SHIFT
+zh=右 SHIFT
+ar=SHIFT الأيمن
+
+en=LEFT ALT
+fr=ALT GAUCHE
+it=ALT SINISTRO
+de=ALT LINKS
+es=ALT IZQ.
+nb=VENSTRE ALT
+nl=LINKER ALT
+sv=VÄNSTER ALT
+da=VENSTRE ALT
+ru=ЛЕВЫЙ ALT
+uk=ЛІВИЙ ALT
+zh=左 ALT
+ar=ALT الأيسر
+
+en=RIGHT ALT
+fr=ALT DROIT
+it=ALT DESTRO
+de=ALT RECHTS
+es=ALT DER.
+nb=HØYRE ALT
+nl=RECHTER ALT
+sv=HÖGER ALT
+da=HØJRE ALT
+ru=ПРАВЫЙ ALT
+uk=ПРАВИЙ ALT
+zh=右 ALT
+ar=ALT الأيمن
+
+en=Key you must hold with the taser key.
+fr=Touche à maintenir avec la touche taser.
+it=Tasto da tenere premuto con il tasto taser.
+de=Taste, die du zur Taser-Taste halten musst.
+es=Tecla que debes mantener con la tecla táser.
+nb=Tast du må holde inne sammen med taser-tasten.
+nl=Toets die je bij de tasertoets ingedrukt moet houden.
+sv=Tangent du måste hålla nere med tasertangenten.
+da=Tast, du skal holde sammen med taser-tasten.
+ru=Клавиша, которую надо удерживать вместе с клавишей тазера.
+uk=Клавіша, яку треба утримувати разом із клавішею тейзера.
+zh=使用电击枪键时需同时按住的键。
+ar=مفتاح يجب الضغط عليه مع مفتاح الصاعق.
+
+en=LIGHT OFF TIME
+fr=DURÉE D'EXTINCTION
+it=DURATA LUCE SPENTA
+de=LICHT-AUS-DAUER
+es=TIEMPO DE LUZ APAGADA
+nb=TID LYSET ER AV
+nl=TIJD LAMP UIT
+sv=TID MED SLÄCKT LJUS
+da=TID MED SLUKKET LYS
+ru=ВРЕМЯ БЕЗ СВЕТА
+uk=ЧАС БЕЗ СВІТЛА
+zh=灯熄灭时长
+ar=مدة انطفاء الضوء
+
+en=How long a tasered light stays dark before it flickers back on.
+fr=Durée pendant laquelle une lumière touchée reste éteinte avant de se rallumer en clignotant.
+it=Per quanto una luce colpita resta spenta prima di riaccendersi tremolando.
+de=Wie lange ein getroffenes Licht dunkel bleibt, bevor es wieder aufflackert.
+es=Cuánto tiempo sigue apagada una luz alcanzada antes de volver a encenderse parpadeando.
+nb=Hvor lenge et tasertruffet lys er mørkt før det flimrer på igjen.
+nl=Hoe lang een getaserde lamp uit blijft voordat hij weer aanflikkert.
+sv=Hur länge en tasad lampa förblir mörk innan den flimrar igång igen.
+da=Hvor længe et ramt lys forbliver slukket, før det flimrer og tænder igen.
+ru=Сколько лампа после попадания остается темной, прежде чем замигать и включиться.
+uk=Скільки лампа після влучання лишається темною, перш ніж знову заблимає й увімкнеться.
+zh=被电击的灯在闪烁恢复前保持熄灭的时长。
+ar=مدة بقاء الضوء المصعوق مطفأ قبل أن يومض عائدا.
+
+en=RECHARGE TIME
+fr=TEMPS DE RECHARGE
+it=TEMPO DI RICARICA
+de=AUFLADEZEIT
+es=TIEMPO DE RECARGA
+nb=OPPLADINGSTID
+nl=OPLAADTIJD
+sv=UPPLADDNINGSTID
+da=GENOPLADNINGSTID
+ru=ВРЕМЯ ПЕРЕЗАРЯДКИ
+uk=ЧАС ПЕРЕЗАРЯДКИ
+zh=充能时间
+ar=وقت الشحن
+
+en=Time after a dart before the next one can be fired.
+fr=Temps après une fléchette avant de pouvoir tirer la suivante.
+it=Tempo dopo un dardo prima di poter sparare il successivo.
+de=Zeit nach einem Pfeil, bis der nächste abgefeuert werden kann.
+es=Tiempo tras un dardo hasta poder disparar el siguiente.
+nb=Tid etter en pil før neste kan avfyres.
+nl=Tijd na een pijltje voordat het volgende kan worden afgevuurd.
+sv=Tid efter en pil innan nästa kan avfyras.
+da=Tid efter en pil, før den næste kan affyres.
+ru=Время после выстрела дротиком до следующего выстрела.
+uk=Час від пострілу дротиком до наступного пострілу.
+zh=发射一枚飞镖后，到可发射下一枚的时间。
+ar=الوقت بعد إطلاق سهم قبل أن يمكن إطلاق التالي.
+
+en=GUARDS NOTICE
+fr=LES GARDES REMARQUENT
+it=LE GUARDIE NOTANO
+de=WACHEN BEMERKEN ES
+es=LOS GUARDIAS LO NOTAN
+nb=VAKTER REAGERER
+nl=BEWAKERS MERKEN HET OP
+sv=VAKTER MÄRKER
+da=VAGTER BEMÆRKER DET
+ru=ОХРАНА ЗАМЕЧАЕТ
+uk=ОХОРОНЦІ ПОМІЧАЮТЬ
+zh=守卫察觉
+ar=الحراس يلاحظون
+
+en=Guards react to the light going out, as with the EMP.
+fr=Les gardes réagissent à l'extinction de la lumière, comme avec l'IEM.
+it=Le guardie reagiscono allo spegnimento della luce, come con l'EMP.
+de=Wachen reagieren auf das erlöschende Licht, wie beim EMP.
+es=Los guardias reaccionan al apagarse la luz, como con el PEM.
+nb=Vakter reagerer på at lyset går ut, som med EMP-en.
+nl=Bewakers reageren op de lamp die uitgaat, zoals bij de EMP.
+sv=Vakter reagerar på att ljuset slocknar, som med EMP:n.
+da=Vagter reagerer på, at lyset går ud, som med EMP'en.
+ru=Охрана реагирует на погасший свет, как при ЭМИ.
+uk=Охоронці реагують на згаслу лампу, як на ЕМІ.
+zh=守卫会对灯光熄灭做出反应，与 EMP 相同。
+ar=يتفاعل الحراس مع انطفاء الضوء كما مع EMP.
+
+en=DART SOUND
+fr=SON DE FLÉCHETTE
+it=SUONO DARDO
+de=PFEILTON
+es=SONIDO DEL DARDO
+nb=PILLYD
+nl=GELUID PIJLTJE
+sv=PILLJUD
+da=PILELYD
+ru=ЗВУК ДРОТИКА
+uk=ЗВУК ДРОТИКА
+zh=飞镖音效
+ar=صوت السهم
+
+en=Sound when a dart is fired (a DareStudio sound name; empty = silent).
+fr=Son au tir d'une fléchette (un nom de son DareStudio ; vide = muet).
+it=Suono allo sparo di un dardo (nome di un suono DareStudio; vuoto = silenzio).
+de=Ton beim Abfeuern eines Pfeils (ein DareStudio-Soundname; leer = stumm).
+es=Sonido al disparar un dardo (nombre de sonido de DareStudio; vacío = silencio).
+nb=Lyd når en pil avfyres (et DareStudio-lydnavn; tom = stille).
+nl=Geluid bij het afvuren van een pijltje (een DareStudio-geluidsnaam; leeg = stil).
+sv=Ljud när en pil avfyras (ett DareStudio-ljudnamn; tomt = tyst).
+da=Lyd, når en pil affyres (et DareStudio-lydnavn; tom = lydløs).
+ru=Звук выстрела дротиком (имя звука DareStudio; пусто = без звука).
+uk=Звук пострілу дротиком (назва звуку DareStudio; порожньо = тиша).
+zh=发射飞镖时的音效（DareStudio 音效名；留空 = 无声）。
+ar=الصوت عند إطلاق سهم (اسم صوت DareStudio؛ فارغ = صامت).
+
+en=LIGHT ZAP SOUND
+fr=SON DE COURT-CIRCUIT
+it=SUONO SCARICA LUCE
+de=KURZSCHLUSSTON
+es=SONIDO DE LA DESCARGA
+nb=ZAPPELYD FOR LYS
+nl=GELUID KORTSLUITING
+sv=KORTSLUTNINGSLJUD
+da=KORTSLUTNINGSLYD
+ru=ЗВУК ЗАМЫКАНИЯ
+uk=ЗВУК ЗАМИКАННЯ ЛАМПИ
+zh=灯具电击音效
+ar=صوت صعق الضوء
+
+en=Sound the light makes when a dart shorts it out (empty = the game's own).
+fr=Son de la lumière court-circuitée par une fléchette (vide = celui du jeu).
+it=Suono della luce quando un dardo la manda in corto (vuoto = quello del gioco).
+de=Ton des Lichts, wenn ein Pfeil es lahmlegt (leer = Ton des Spiels).
+es=Sonido de la luz cuando un dardo la funde (vacío = el del juego).
+nb=Lyden lyset lager når en pil kortslutter det (tom = spillets egen).
+nl=Geluid dat de lamp maakt als een pijltje hem kortsluit (leeg = dat van de game).
+sv=Ljudet lampan gör när en pil kortsluter den (tomt = spelets eget).
+da=Lyd, som lyset laver, når en pil kortslutter det (tom = spillets egen).
+ru=Звук лампы при замыкании дротиком (пусто = звук игры).
+uk=Звук лампи, яку замкнув дротик (порожньо = звук гри).
+zh=飞镖使灯短路时灯发出的音效（留空 = 游戏原版）。
+ar=صوت الضوء عندما يعطله السهم (فارغ = صوت اللعبة).
+
+en=TASER ON SOUND
+fr=SON TASER ACTIVÉ
+it=SUONO TASER ATTIVO
+de=TASER-AN-TON
+es=SONIDO AL ACTIVAR
+nb=LYD FOR TASER PÅ
+nl=GELUID TASER AAN
+sv=LJUD: TASER PÅ
+da=LYD: TASER TIL
+ru=ЗВУК ВКЛЮЧЕНИЯ
+uk=ЗВУК УВІМКНЕННЯ
+zh=电击开启音效
+ar=صوت تشغيل الصاعق
+
+en=Sound when taser mode is switched on.
+fr=Son quand le mode taser s'active.
+it=Suono all'attivazione della modalità taser.
+de=Ton beim Einschalten des Taser-Modus.
+es=Sonido al activar el modo táser.
+nb=Lyd når tasermodus slås på.
+nl=Geluid als de tasermodus wordt ingeschakeld.
+sv=Ljud när taserläget slås på.
+da=Lyd, når tasertilstand slås til.
+ru=Звук включения режима тазера.
+uk=Звук, коли режим тейзера вмикається.
+zh=开启电击模式时的音效。
+ar=الصوت عند تشغيل وضع الصاعق.
+
+en=TASER OFF SOUND
+fr=SON TASER DÉSACTIVÉ
+it=SUONO TASER DISATTIVO
+de=TASER-AUS-TON
+es=SONIDO AL DESACTIVAR
+nb=LYD FOR TASER AV
+nl=GELUID TASER UIT
+sv=LJUD: TASER AV
+da=LYD: TASER FRA
+ru=ЗВУК ВЫКЛЮЧЕНИЯ
+uk=ЗВУК ВИМКНЕННЯ
+zh=电击关闭音效
+ar=صوت إيقاف الصاعق
+
+en=Sound when taser mode is switched off.
+fr=Son quand le mode taser se désactive.
+it=Suono alla disattivazione della modalità taser.
+de=Ton beim Ausschalten des Taser-Modus.
+es=Sonido al desactivar el modo táser.
+nb=Lyd når tasermodus slås av.
+nl=Geluid als de tasermodus wordt uitgeschakeld.
+sv=Ljud när taserläget slås av.
+da=Lyd, når tasertilstand slås fra.
+ru=Звук выключения режима тазера.
+uk=Звук, коли режим тейзера вимикається.
+zh=关闭电击模式时的音效。
+ar=الصوت عند إيقاف وضع الصاعق.
+
+en=RECHARGING SOUND
+fr=SON DE RECHARGE
+it=SUONO RICARICA
+de=AUFLADETON
+es=SONIDO DE RECARGA
+nb=OPPLADINGSLYD
+nl=GELUID OPLADEN
+sv=LJUD VID UPPLADDNING
+da=GENOPLADNINGSLYD
+ru=ЗВУК ПЕРЕЗАРЯДКИ
+uk=ЗВУК ПЕРЕЗАРЯДКИ
+zh=充能中音效
+ar=صوت الشحن
+
+en=Gun = your gun's own empty click, or a DareStudio sound name.
+fr=Gun = le clic à vide de votre arme, ou un nom de son DareStudio.
+it=Gun = il clic a vuoto della tua arma, oppure il nome di un suono DareStudio.
+de=Gun = das Leerklicken deiner Waffe, oder ein DareStudio-Soundname.
+es=Gun = el chasquido de vacío de tu arma, o un nombre de sonido de DareStudio.
+nb=Gun = våpenets eget tomme klikk, eller et DareStudio-lydnavn.
+nl=Gun = de eigen lege klik van je wapen, of een DareStudio-geluidsnaam.
+sv=Gun = ditt vapens eget tomma klick, eller ett DareStudio-ljudnamn.
+da=Gun = dit våbens eget tomme klik, eller et DareStudio-lydnavn.
+ru=Gun = щелчок вашего пустого оружия, или имя звука DareStudio.
+uk=Gun = власне клацання порожньої зброї, або назва звуку DareStudio.
+zh=Gun = 你枪械自身的空膛声，或 DareStudio 音效名。
+ar=Gun = نقرة سلاحك الفارغ، أو اسم صوت DareStudio.
