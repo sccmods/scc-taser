@@ -13,7 +13,6 @@ da=TASER
 ru=ТАЗЕР
 uk=ТЕЙЗЕР
 zh=电击枪
-ar=الصاعق
 
 en=A key that switches your gun to taser darts: a dart shorts out the light it hits for a while.
 fr=Une touche qui passe votre arme en fléchettes taser : une fléchette court-circuite un moment la lumière qu'elle touche.
@@ -27,7 +26,6 @@ da=En tast, der skifter dit våben til taserpile: en pil kortslutter det lys, de
 ru=Клавиша переводит оружие на дротики тазера: дротик на время замыкает лампу, в которую попал.
 uk=Клавіша перемикає зброю на дротики тейзера: дротик на певний час замикає лампу, в яку влучив.
 zh=一个将枪切换为电击飞镖的按键：飞镖击中灯具会使其短路一段时间。
-ar=مفتاح يحول سلاحك إلى سهام الصاعق: السهم يعطل الضوء الذي يصيبه لفترة.
 
 en=SHORT
 fr=COURT
@@ -41,7 +39,6 @@ da=KORT
 ru=КОРОТКИЙ
 uk=КОРОТКИЙ
 zh=短时
-ar=قصير
 
 en=Lights go dark for 5 s, slow recharge.
 fr=Lumières éteintes 5 s, recharge lente.
@@ -55,7 +52,6 @@ da=Lys slukker i 5 s, langsom genopladning.
 ru=Лампы гаснут на 5 s, медленная перезарядка.
 uk=Лампи гаснуть на 5 s, повільна перезарядка.
 zh=灯熄灭 5 秒，充能较慢。
-ar=تنطفئ الأضواء 5 s، وشحن بطيء.
 
 en=BALANCED
 fr=ÉQUILIBRÉ
@@ -69,7 +65,6 @@ da=BALANCERET
 ru=СБАЛАНСИРОВАННЫЙ
 uk=ЗБАЛАНСОВАНИЙ
 zh=均衡
-ar=متوازن
 
 en=10 s dark, 3 s recharge.
 fr=10 s éteintes, 3 s de recharge.
@@ -83,7 +78,6 @@ da=10 s mørke, 3 s genopladning.
 ru=10 s темноты, перезарядка 3 s.
 uk=10 s темряви, 3 s перезарядки.
 zh=熄灭 10 秒，充能 3 秒。
-ar=انطفاء 10 s، وشحن 3 s.
 
 en=LONG
 fr=LONG
@@ -97,7 +91,6 @@ da=LANG
 ru=ДОЛГИЙ
 uk=ДОВГИЙ
 zh=长时
-ar=طويل
 
 en=30 s dark, quick recharge.
 fr=30 s éteintes, recharge rapide.
@@ -111,7 +104,6 @@ da=30 s mørke, hurtig genopladning.
 ru=30 s темноты, быстрая перезарядка.
 uk=30 s темряви, швидка перезарядка.
 zh=熄灭 30 秒，充能较快。
-ar=انطفاء 30 s، وشحن سريع.
 
 en=OPTIONS
 fr=OPTIONS
@@ -125,7 +117,6 @@ da=INDSTILLINGER
 ru=ПАРАМЕТРЫ
 uk=ПАРАМЕТРИ
 zh=选项
-ar=الخيارات
 
 en=SOUNDS
 fr=SONS
@@ -139,7 +130,6 @@ da=LYDE
 ru=ЗВУКИ
 uk=ЗВУКИ
 zh=音效
-ar=الأصوات
 
 en=TASER KEY
 fr=TOUCHE TASER
@@ -153,7 +143,6 @@ da=TASER-TAST
 ru=КЛАВИША ТАЗЕРА
 uk=КЛАВІША ТЕЙЗЕРА
 zh=电击枪键
-ar=مفتاح الصاعق
 
 en=Press in game to switch taser mode on or off.
 fr=En jeu, active ou désactive le mode taser.
@@ -167,7 +156,6 @@ da=Tryk i spillet for at slå tasertilstand til eller fra.
 ru=Нажмите в игре, чтобы включить или выключить режим тазера.
 uk=Натисніть у грі, щоб увімкнути чи вимкнути режим тейзера.
 zh=游戏中按下以开关电击模式。
-ar=اضغط أثناء اللعب لتشغيل وضع الصاعق أو إيقافه.
 
 en=HOLD WITH
 fr=MAINTENIR AVEC
@@ -181,7 +169,6 @@ da=HOLD SAMMEN MED
 ru=УДЕРЖИВАТЬ С
 uk=УТРИМУВАТИ З
 zh=组合键
-ar=مع الضغط على
 
 en=NONE
 fr=AUCUNE
@@ -195,7 +182,6 @@ da=INGEN
 ru=НЕТ
 uk=НЕМАЄ
 zh=无
-ar=بلا
 
 en=CTRL
 fr=CTRL
@@ -209,7 +195,6 @@ da=CTRL
 ru=CTRL
 uk=CTRL
 zh=CTRL
-ar=CTRL
 
 en=SHIFT
 fr=SHIFT
@@ -223,7 +208,6 @@ da=SHIFT
 ru=SHIFT
 uk=SHIFT
 zh=SHIFT
-ar=SHIFT
 
 en=ALT
 fr=ALT
@@ -237,7 +221,6 @@ da=ALT
 ru=ALT
 uk=ALT
 zh=ALT
-ar=ALT
 
 en=LEFT CTRL
 fr=CTRL GAUCHE
@@ -251,7 +234,6 @@ da=VENSTRE CTRL
 ru=ЛЕВЫЙ CTRL
 uk=ЛІВИЙ CTRL
 zh=左 CTRL
-ar=CTRL الأيسر
 
 en=RIGHT CTRL
 fr=CTRL DROIT
@@ -265,7 +247,6 @@ da=HØJRE CTRL
 ru=ПРАВЫЙ CTRL
 uk=ПРАВИЙ CTRL
 zh=右 CTRL
-ar=CTRL الأيمن
 
 en=LEFT SHIFT
 fr=SHIFT GAUCHE
@@ -279,7 +260,6 @@ da=VENSTRE SHIFT
 ru=ЛЕВЫЙ SHIFT
 uk=ЛІВИЙ SHIFT
 zh=左 SHIFT
-ar=SHIFT الأيسر
 
 en=RIGHT SHIFT
 fr=SHIFT DROIT
@@ -293,7 +273,6 @@ da=HØJRE SHIFT
 ru=ПРАВЫЙ SHIFT
 uk=ПРАВИЙ SHIFT
 zh=右 SHIFT
-ar=SHIFT الأيمن
 
 en=LEFT ALT
 fr=ALT GAUCHE
@@ -307,7 +286,6 @@ da=VENSTRE ALT
 ru=ЛЕВЫЙ ALT
 uk=ЛІВИЙ ALT
 zh=左 ALT
-ar=ALT الأيسر
 
 en=RIGHT ALT
 fr=ALT DROIT
@@ -321,7 +299,6 @@ da=HØJRE ALT
 ru=ПРАВЫЙ ALT
 uk=ПРАВИЙ ALT
 zh=右 ALT
-ar=ALT الأيمن
 
 en=Key you must hold with the taser key.
 fr=Touche à maintenir avec la touche taser.
@@ -335,7 +312,6 @@ da=Tast, du skal holde sammen med taser-tasten.
 ru=Клавиша, которую надо удерживать вместе с клавишей тазера.
 uk=Клавіша, яку треба утримувати разом із клавішею тейзера.
 zh=使用电击枪键时需同时按住的键。
-ar=مفتاح يجب الضغط عليه مع مفتاح الصاعق.
 
 en=LIGHT OFF TIME
 fr=DURÉE D'EXTINCTION
@@ -349,7 +325,6 @@ da=TID MED SLUKKET LYS
 ru=ВРЕМЯ БЕЗ СВЕТА
 uk=ЧАС БЕЗ СВІТЛА
 zh=灯熄灭时长
-ar=مدة انطفاء الضوء
 
 en=How long a tasered light stays dark before it flickers back on.
 fr=Durée pendant laquelle une lumière touchée reste éteinte avant de se rallumer en clignotant.
@@ -363,7 +338,6 @@ da=Hvor længe et ramt lys forbliver slukket, før det flimrer og tænder igen.
 ru=Сколько лампа после попадания остается темной, прежде чем замигать и включиться.
 uk=Скільки лампа після влучання лишається темною, перш ніж знову заблимає й увімкнеться.
 zh=被电击的灯在闪烁恢复前保持熄灭的时长。
-ar=مدة بقاء الضوء المصعوق مطفأ قبل أن يومض عائدا.
 
 en=RECHARGE TIME
 fr=TEMPS DE RECHARGE
@@ -377,7 +351,6 @@ da=GENOPLADNINGSTID
 ru=ВРЕМЯ ПЕРЕЗАРЯДКИ
 uk=ЧАС ПЕРЕЗАРЯДКИ
 zh=充能时间
-ar=وقت الشحن
 
 en=Time after a dart before the next one can be fired.
 fr=Temps après une fléchette avant de pouvoir tirer la suivante.
@@ -391,7 +364,6 @@ da=Tid efter en pil, før den næste kan affyres.
 ru=Время после выстрела дротиком до следующего выстрела.
 uk=Час від пострілу дротиком до наступного пострілу.
 zh=发射一枚飞镖后，到可发射下一枚的时间。
-ar=الوقت بعد إطلاق سهم قبل أن يمكن إطلاق التالي.
 
 en=GUARDS NOTICE
 fr=LES GARDES REMARQUENT
@@ -405,7 +377,6 @@ da=VAGTER BEMÆRKER DET
 ru=ОХРАНА ЗАМЕЧАЕТ
 uk=ОХОРОНЦІ ПОМІЧАЮТЬ
 zh=守卫察觉
-ar=الحراس يلاحظون
 
 en=Guards react to the light going out, as with the EMP.
 fr=Les gardes réagissent à l'extinction de la lumière, comme avec l'IEM.
@@ -419,7 +390,6 @@ da=Vagter reagerer på, at lyset går ud, som med EMP'en.
 ru=Охрана реагирует на погасший свет, как при ЭМИ.
 uk=Охоронці реагують на згаслу лампу, як на ЕМІ.
 zh=守卫会对灯光熄灭做出反应，与 EMP 相同。
-ar=يتفاعل الحراس مع انطفاء الضوء كما مع EMP.
 
 en=DART SOUND
 fr=SON DE FLÉCHETTE
@@ -433,7 +403,6 @@ da=PILELYD
 ru=ЗВУК ДРОТИКА
 uk=ЗВУК ДРОТИКА
 zh=飞镖音效
-ar=صوت السهم
 
 en=Sound when a dart is fired (a DareStudio sound name; empty = silent).
 fr=Son au tir d'une fléchette (un nom de son DareStudio ; vide = muet).
@@ -447,7 +416,6 @@ da=Lyd, når en pil affyres (et DareStudio-lydnavn; tom = lydløs).
 ru=Звук выстрела дротиком (имя звука DareStudio; пусто = без звука).
 uk=Звук пострілу дротиком (назва звуку DareStudio; порожньо = тиша).
 zh=发射飞镖时的音效（DareStudio 音效名；留空 = 无声）。
-ar=الصوت عند إطلاق سهم (اسم صوت DareStudio؛ فارغ = صامت).
 
 en=LIGHT ZAP SOUND
 fr=SON DE COURT-CIRCUIT
@@ -461,7 +429,6 @@ da=KORTSLUTNINGSLYD
 ru=ЗВУК ЗАМЫКАНИЯ
 uk=ЗВУК ЗАМИКАННЯ ЛАМПИ
 zh=灯具电击音效
-ar=صوت صعق الضوء
 
 en=Sound the light makes when a dart shorts it out (empty = the game's own).
 fr=Son de la lumière court-circuitée par une fléchette (vide = celui du jeu).
@@ -475,7 +442,6 @@ da=Lyd, som lyset laver, når en pil kortslutter det (tom = spillets egen).
 ru=Звук лампы при замыкании дротиком (пусто = звук игры).
 uk=Звук лампи, яку замкнув дротик (порожньо = звук гри).
 zh=飞镖使灯短路时灯发出的音效（留空 = 游戏原版）。
-ar=صوت الضوء عندما يعطله السهم (فارغ = صوت اللعبة).
 
 en=TASER ON SOUND
 fr=SON TASER ACTIVÉ
@@ -489,7 +455,6 @@ da=LYD: TASER TIL
 ru=ЗВУК ВКЛЮЧЕНИЯ
 uk=ЗВУК УВІМКНЕННЯ
 zh=电击开启音效
-ar=صوت تشغيل الصاعق
 
 en=Sound when taser mode is switched on.
 fr=Son quand le mode taser s'active.
@@ -503,7 +468,6 @@ da=Lyd, når tasertilstand slås til.
 ru=Звук включения режима тазера.
 uk=Звук, коли режим тейзера вмикається.
 zh=开启电击模式时的音效。
-ar=الصوت عند تشغيل وضع الصاعق.
 
 en=TASER OFF SOUND
 fr=SON TASER DÉSACTIVÉ
@@ -517,7 +481,6 @@ da=LYD: TASER FRA
 ru=ЗВУК ВЫКЛЮЧЕНИЯ
 uk=ЗВУК ВИМКНЕННЯ
 zh=电击关闭音效
-ar=صوت إيقاف الصاعق
 
 en=Sound when taser mode is switched off.
 fr=Son quand le mode taser se désactive.
@@ -531,7 +494,6 @@ da=Lyd, når tasertilstand slås fra.
 ru=Звук выключения режима тазера.
 uk=Звук, коли режим тейзера вимикається.
 zh=关闭电击模式时的音效。
-ar=الصوت عند إيقاف وضع الصاعق.
 
 en=RECHARGING SOUND
 fr=SON DE RECHARGE
@@ -545,7 +507,6 @@ da=GENOPLADNINGSLYD
 ru=ЗВУК ПЕРЕЗАРЯДКИ
 uk=ЗВУК ПЕРЕЗАРЯДКИ
 zh=充能中音效
-ar=صوت الشحن
 
 en=Gun = your gun's own empty click, or a DareStudio sound name.
 fr=Gun = le clic à vide de votre arme, ou un nom de son DareStudio.
@@ -559,4 +520,3 @@ da=Gun = dit våbens eget tomme klik, eller et DareStudio-lydnavn.
 ru=Gun = щелчок вашего пустого оружия, или имя звука DareStudio.
 uk=Gun = власне клацання порожньої зброї, або назва звуку DareStudio.
 zh=Gun = 你枪械自身的空膛声，或 DareStudio 音效名。
-ar=Gun = نقرة سلاحك الفارغ، أو اسم صوت DareStudio.
