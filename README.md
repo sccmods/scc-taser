@@ -4,6 +4,8 @@ A key that switches your gun to taser darts: a dart shorts out the light it hits
 
 Co-op: both players need it (it is part of the CO-OP CODE).
 
+Game versions: retail 1.04 and Ubisoft Connect. On any other version it changes nothing (see its log).
+
 ## Install
 
 In [SCC Mod Manager](https://github.com/sccmods/modmanager), press **+** and pick **TASER**.

@@ -1,4 +1,6 @@
-// ConvictionTaser - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionTaser - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe retail 1.04
+// and the Ubisoft Connect 2015 build). Addresses in comments are retail 1.04; the tables below give both builds
+// (scc::VA). Any other build: nothing is patched.
 //
 //   Taser key   Switches taser mode on / off (each with its own sound). While it is on, pulling the trigger
 //               fires a taser dart instead of a bullet: one dart per pull (semi-auto, also on automatic guns),
@@ -51,26 +53,28 @@ using scc::ParseKey;
 using scc::GameIsForeground;
 using scc::CheckBytes;
 using scc::PatchLock;
+using scc::VA;
 
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR)
+// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR): VA(retail 1.04, Ubisoft Connect 2015),
+// 0 on any other build
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_GameEngine = 0x010B7FEC;
+const DWORD VT_GameEngine = VA(0x010B7FEC, 0x010B8044);
 constexpr DWORD SLOT_Tick = 0x5C;                // void __thiscall(engine, float dt), ret 4
-constexpr DWORD FN_Tick = 0x0079F0D9;
+const DWORD FN_Tick = VA(0x0079F0D9, 0x0079F601);
 constexpr DWORD SLOT_LocalController = 0x128;    // APlayerController* __thiscall(engine)
-constexpr DWORD FN_LocalController = 0x00796F8A;
-constexpr DWORD G_NetSession = 0x0142DFC4;       // != 0: networked lockstep session
-constexpr DWORD FN_GetAIManager = 0x005817C7;    // AEAIManager* __cdecl()
+const DWORD FN_LocalController = VA(0x00796F8A, 0x00797210);
+const DWORD G_NetSession = VA(0x0142DFC4, 0x0142F084);       // != 0: networked lockstep session
+const DWORD FN_GetAIManager = VA(0x005817C7, 0x00581D3F);    // AEAIManager* __cdecl()
 constexpr DWORD AIM_LevelInfo = 0x130;
 constexpr DWORD LI_TimeSeconds = 0x688;
-constexpr DWORD FN_FindObject = 0x0044E286;      // UObject* __cdecl(UClass*, UObject* outer, const char*, int exact)
-constexpr DWORD VT_PlayerPawn = 0x00FFF134;      // AEPlayerPawn
+const DWORD FN_FindObject = VA(0x0044E286, 0x0044EAE1);      // UObject* __cdecl(UClass*, UObject* outer, const char*, int exact)
+const DWORD VT_PlayerPawn = VA(0x00FFF134, 0x00FFF16C);      // AEPlayerPawn
 constexpr DWORD SLOT_IsDead = 0x2D0;
 constexpr DWORD SLOT_PlaySound = 0x320;          // int __thiscall(actor, USound*, BYTE slot, float, int, int, int)
-constexpr DWORD FN_PawnPlaySound = 0x00556576;
+const DWORD FN_PawnPlaySound = VA(0x00556576, 0x00556C42);
 constexpr DWORD PC_Pawn = 0x388;
 constexpr DWORD ACTOR_Flags64 = 0x64;            // bit 0x100000: player pawn
 constexpr DWORD ACTOR_Location = 0x94;
@@ -79,64 +83,80 @@ constexpr DWORD PAWN_Controller = 0x3D0;
 constexpr DWORD PAWN_Weapon = 0x664;
 
 constexpr DWORD SLOT_FireShot = 0x71C;           // void __thiscall(weapon, int first), ret 4
-constexpr DWORD FN_FireShot = 0x0053F641;
+const DWORD FN_FireShot = VA(0x0053F641, 0x0053FD50);
 constexpr DWORD WPN_Flags854 = 0x854;            // bit 0x4000: trigger held
 constexpr DWORD WPN_Flags85C = 0x85C;            // bit 4: aim point locked at +0x868
 constexpr DWORD WPN_AimPoint = 0x868;
-constexpr DWORD FN_Muzzle = 0x0053D385;          // FVector* __thiscall(weapon, FVector* out)
+const DWORD FN_Muzzle = VA(0x0053D385, 0x0053DAB4);          // FVector* __thiscall(weapon, FVector* out)
 constexpr DWORD CTRL_Camera = 0x704;
 constexpr DWORD CAM_Target = 0x59C;
-constexpr DWORD FN_CamTargetPoint = 0x005AAF81;  // FVector* __thiscall(camera, FVector* out)
-constexpr DWORD FN_CamRotation = 0x005AA546;     // FRotator* __thiscall(camera)
-constexpr DWORD FN_RotToVector = 0x00450EF5;     // FVector* __thiscall(FRotator*, FVector* out)
-constexpr DWORD FN_ShotTrace = 0x005712C0;       // void __thiscall(pawn, TArray*, FVector* End, FVector* Start, int, int)
-constexpr DWORD FN_FreeHits = 0x006CAD65;        // void __thiscall(TArray*)
+const DWORD FN_CamTargetPoint = VA(0x005AAF81, 0x005AB19E);  // FVector* __thiscall(camera, FVector* out)
+const DWORD FN_CamRotation = VA(0x005AA546, 0x005AA763);     // FRotator* __thiscall(camera)
+const DWORD FN_RotToVector = VA(0x00450EF5, 0x00451749);     // FVector* __thiscall(FRotator*, FVector* out)
+const DWORD FN_ShotTrace = VA(0x005712C0, 0x00571809);       // void __thiscall(pawn, TArray*, FVector* End, FVector* Start, int, int)
+const DWORD FN_FreeHits = VA(0x006CAD65, 0x00498ECE);        // void __thiscall(TArray*)
 constexpr DWORD HIT_Actor = 0x04;
 constexpr DWORD HIT_Location = 0x08;
 
 constexpr DWORD SLOT_EMP = 0x64C;
-constexpr DWORD FN_LightEMP = 0x00531751;
-constexpr DWORD VT_LightObject = 0x00F7E944;     // AEGameplayObjectLight
-constexpr DWORD VT_LightFixture = 0x00F7F004;    // AGI_LightFixture_Standard
+const DWORD FN_LightEMP = VA(0x00531751, 0x00531F53);
+const DWORD VT_LightObject = VA(0x00F7E944, 0x00F7E97C);     // AEGameplayObjectLight
+const DWORD VT_LightFixture = VA(0x00F7F004, 0x00F7F03C);    // AGI_LightFixture_Standard
 constexpr DWORD LIGHT_EMPSound = 0x710;          // played by the EMP receive's base 0x52162A
 constexpr DWORD LIGHT_Refuses = 0x578;           // bit0: 0x531751 does nothing
 constexpr DWORD LIGHT_FlickerAt = 0x7F4;         // the light comes back (flickering) when the timer drops below
 constexpr DWORD LIGHT_Timer = 0x814;
 
 struct Sig {
-    DWORD va;
-    const char* hex;
+    DWORD va;            // address on the running build
+    const char* hex;     // expected bytes (retail 1.04)
+    const char* ubiHex;  // Ubisoft Connect 2015 bytes where they differ (call targets), else nullptr
     const char* what;
 };
 const Sig kSigs[] = {
-    {FN_LocalController, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", "GetLocalController"},
-    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", "UGameEngine::Tick"},
-    {FN_GetAIManager, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "AIManager accessor"},
-    {FN_FindObject, "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0", "StaticFindObject"},
-    {FN_PawnPlaySound, "55 8B EC 53 56 8B F1 F6 46 5C 01 57 0F 85 BB 00", "pawn PlaySound"},
-    {FN_FireShot, "55 8B EC 83 E4 F0 81 EC B4 00 00 00 53 56 8B D9 8B 03 57 FF 90 F8 06 00 00", "gun single shot"},
+    {FN_LocalController, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", nullptr, "GetLocalController"},
+    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", nullptr, "UGameEngine::Tick"},
+    {FN_GetAIManager, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3",
+     "E8 65 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "AIManager accessor"},
+    // Ubisoft Connect: longer, its first 14 bytes also start the 5-argument variant right after it
+    {FN_FindObject, "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0",
+     "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0 6A 00 6A 00 8B F8 F7 D8 1B C0 F7 D0 23 45 0C 89 45 FC 8D 45 10 50 "
+     "8D 45 FC 50 E8 85 FD FF FF",
+     "StaticFindObject"},
+    {FN_PawnPlaySound, "55 8B EC 53 56 8B F1 F6 46 5C 01 57 0F 85 BB 00", nullptr, "pawn PlaySound"},
+    {FN_FireShot, "55 8B EC 83 E4 F0 81 EC B4 00 00 00 53 56 8B D9 8B 03 57 FF 90 F8 06 00 00", nullptr,
+     "gun single shot"},
     // the player aim in 0x53F641: controller +0x704, the +0x85C bit 4 test, the camera calls, the muzzle
-    {0x0053FA24, "8B 8E D0 03 00 00 E8 D3 4C FD FF F6 83 5C 08 00 00 04", "fire: camera = ctrl+0x704, +0x85C & 4"},
-    {0x0053FACB, "8B 4C 24 30 E8 1E AB 06 00 85 C0 8B 4C 24 30 74 0E 8D 44 24 64 50 E8 9B B4 06 00",
+    {VA(0x0053FA24, 0x00540133), "8B 8E D0 03 00 00 E8 D3 4C FD FF F6 83 5C 08 00 00 04",
+     "8B 8E D0 03 00 00 E8 91 4C FD FF F6 83 5C 08 00 00 04", "fire: camera = ctrl+0x704, +0x85C & 4"},
+    {VA(0x0053FACB, 0x005401DA), "8B 4C 24 30 E8 1E AB 06 00 85 C0 8B 4C 24 30 74 0E 8D 44 24 64 50 E8 9B B4 06 00",
+     "8B 4C 24 30 E8 2C A6 06 00 85 C0 8B 4C 24 30 74 0E 8D 44 24 64 50 E8 A9 AF 06 00",
      "fire: camera +0x59C target point"},
-    {0x0053FAEA, "8D B1 94 00 00 00 8D 7C 24 50 A5 A5 8D 44 24 24 50 A5 E8 45 AA 06 00 8B C8 E8 ED 13 F1 FF",
+    {VA(0x0053FAEA, 0x005401F9),
+     "8D B1 94 00 00 00 8D 7C 24 50 A5 A5 8D 44 24 24 50 A5 E8 45 AA 06 00 8B C8 E8 ED 13 F1 FF",
+     "8D B1 94 00 00 00 8D 7C 24 50 A5 A5 8D 44 24 24 50 A5 E8 53 A5 06 00 8B C8 E8 32 15 F1 FF",
      "fire: camera location + rotation vector"},
-    {0x0053FB5E, "8D BB 68 08 00 00 A5 A5 A5 8D 44 24 64 50 8B CB E8 12 D8 FF FF", "fire: aim +0x868, muzzle"},
-    {0x00514702, "8B 81 04 07 00 00 C3", "controller+0x704 accessor"},
-    {FN_CamTargetPoint, "55 8B EC 83 EC 34 56 57 8B F1", "camera target point"},
-    {0x005AA5F2, "8B 81 9C 05 00 00 C3", "camera+0x59C accessor"},
-    {FN_CamRotation, "56 8B F1 E8 16 05 F7 FF 83 38 00 74 10", "camera rotation"},
-    {FN_RotToVector, "8B 11 8B 49 04 8D 82 00 40 00 00 C1 F8 02", "rotator to vector"},
-    {FN_Muzzle, "55 8B EC 83 E4 F0 83 EC 48 56 57 8B F9 8B 47 7C", "muzzle location"},
-    {FN_ShotTrace, "55 8B EC 83 EC 5C 53 56 8B F1 57 8D 4D A4 E8", "shot trace 0x5712C0"},
-    {0x00571400, "5F 5E 5B C9 C2 14 00", "shot trace ret 0x14"},
-    {0x0054746F, "56 57 6A 4C 6A 01 8B F1 E8", "hit list append (0x4C-byte FCheckResult)"},
-    {0x00574F2A, "8D 4D F0 E8 33 5E 15 00", "hit list free 0x6CAD65 (ecx = list)"},
-    {FN_LightEMP, "55 8B EC 56 8B F1 F6 86 78 05 00 00 01 75 4E", "light EMP receive"},
-    {0x0053176F, "89 8E 18 08 00 00 F3 0F 11 86 14 08 00 00", "light EMP: +0x818 instigator, +0x814 timer"},
-    {0x005317AE, "5E 5D C2 18 00", "light EMP ret 0x18"},
-    {0x005321CB, "0F 57 C0 56 8B F1 F3 0F 10 8E 14 08 00 00", "light timer countdown"},
-    {0x00531585, "F3 0F 10 81 14 08 00 00 33 C0 0F 2F 81 F4 07 00 00", "light EMP-off test (+0x7F4)"},
+    {VA(0x0053FB5E, 0x0054026D), "8D BB 68 08 00 00 A5 A5 A5 8D 44 24 64 50 8B CB E8 12 D8 FF FF",
+     "8D BB 68 08 00 00 A5 A5 A5 8D 44 24 64 50 8B CB E8 32 D8 FF FF", "fire: aim +0x868, muzzle"},
+    {VA(0x00514702, 0x00514DCF), "8B 81 04 07 00 00 C3", nullptr, "controller+0x704 accessor"},
+    {FN_CamTargetPoint, "55 8B EC 83 EC 34 56 57 8B F1", nullptr, "camera target point"},
+    {VA(0x005AA5F2, 0x005AA80F), "8B 81 9C 05 00 00 C3", nullptr, "camera+0x59C accessor"},
+    {FN_CamRotation, "56 8B F1 E8 16 05 F7 FF 83 38 00 74 10", "56 8B F1 E8 C6 09 F7 FF 83 38 00 74 10",
+     "camera rotation"},
+    {FN_RotToVector, "8B 11 8B 49 04 8D 82 00 40 00 00 C1 F8 02", nullptr, "rotator to vector"},
+    {FN_Muzzle, "55 8B EC 83 E4 F0 83 EC 48 56 57 8B F9 8B 47 7C", nullptr, "muzzle location"},
+    {FN_ShotTrace, "55 8B EC 83 EC 5C 53 56 8B F1 57 8D 4D A4 E8", nullptr, "shot trace 0x5712C0"},
+    {VA(0x00571400, 0x00571949), "5F 5E 5B C9 C2 14 00", nullptr, "shot trace ret 0x14"},
+    {VA(0x0054746F, 0x00547C86), "56 57 6A 4C 6A 01 8B F1 E8", nullptr, "hit list append (0x4C-byte FCheckResult)"},
+    {VA(0x00574F2A, 0x00575473), "8D 4D F0 E8 33 5E 15 00", "8D 4D F0 E8 53 3A F2 FF",
+     "hit list free FN_FreeHits (ecx = list)"},
+    {FN_LightEMP, "55 8B EC 56 8B F1 F6 86 78 05 00 00 01 75 4E", nullptr, "light EMP receive"},
+    {VA(0x0053176F, 0x00531F71), "89 8E 18 08 00 00 F3 0F 11 86 14 08 00 00", nullptr,
+     "light EMP: +0x818 instigator, +0x814 timer"},
+    {VA(0x005317AE, 0x00531FB0), "5E 5D C2 18 00", nullptr, "light EMP ret 0x18"},
+    {VA(0x005321CB, 0x005329CD), "0F 57 C0 56 8B F1 F3 0F 10 8E 14 08 00 00", nullptr, "light timer countdown"},
+    {VA(0x00531585, 0x00531D87), "F3 0F 10 81 14 08 00 00 33 C0 0F 2F 81 F4 07 00 00", nullptr,
+     "light EMP-off test (+0x7F4)"},
 };
 
 // Every gun's m_sEmptyClip (vanilla echelon.u class defaults). Used to find the field's offset at runtime.
@@ -648,10 +668,26 @@ int FindFireSlots(DWORD** out, int max) {
     return n;
 }
 
+// The shared map-load counter (scc::LevelGen) on both builds. scc::InstallLevelGen hooks the retail call
+// (0x7A186A -> 0x795364); on the Ubisoft Connect build the same LoadMap call, 0x10 bytes before the viewport
+// layout call, is 0x7A1D92 -> 0x7955A6. Same shared block and flag, so the first mod to hook serves all.
+bool InstallLevelGenAnyBuild() {
+    if (scc::GameBuild() != scc::BUILD_UBI2015) return scc::InstallLevelGen();
+    scc::LevelShared* s = scc::LevelBlock();
+    if (!s) return false;
+    if (s->hooked) return true;
+    PatchLock lock;
+    if (s->hooked) return true;
+    int r = scc::ChainCall5(0x007A1D92, 0x007955A6, reinterpret_cast<void*>(&scc::LevelLoadStub), &scc::g_levelNext);
+    if (r > 0) s->hooked = 1;
+    return r > 0;
+}
+
 bool Install() {
     bool ok = true;
+    bool ubi = scc::GameBuild() == scc::BUILD_UBI2015;
     for (const Sig& s : kSigs)
-        if (!CheckBytes(s.va, s.hex)) {
+        if (!s.va || !CheckBytes(s.va, ubi && s.ubiHex ? s.ubiHex : s.hex)) {
             Log("Signature mismatch at %08lX (%s)", s.va, s.what);
             ok = false;
         }
@@ -731,11 +767,13 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         g_cfg.key, g_cfg.modifier, g_cfg.offSeconds, g_cfg.cooldownMs, g_cfg.alertGuards);
     Log("Sounds: Fire=%s Impact=%s On=%s Off=%s Empty=%s", g_cfg.fireSound, g_cfg.impactSound, g_cfg.onSound,
         g_cfg.offSound, g_cfg.emptySound);
-    if (!Install()) {
+    int build = scc::GameBuild();
+    Log("Game build: %s", scc::BuildName(build));
+    if (build == scc::BUILD_UNKNOWN || !Install()) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
-    scc::InstallLevelGen();
+    InstallLevelGenAnyBuild();
     Log("Hooks installed");
     return TRUE;
 }
