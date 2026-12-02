@@ -176,6 +176,7 @@ constexpr int kEmptyCount = sizeof(kEmptyClips) / sizeof(kEmptyClips[0]);
 // Config / log
 // ---------------------------------------------------------------------------------------------
 struct Config {
+    bool enabled = false;
     int key = VK_XBUTTON1;
     int modifier = 0;
     float offSeconds = 10.0f;
@@ -209,6 +210,7 @@ void LoadConfig() {
         GetPrivateProfileStringA("Keys", name, def, buf, sizeof(buf), ini);
         return ParseKey(buf);
     };
+    g_cfg.enabled = GetPrivateProfileIntA("Taser", "Enable", 0, ini) != 0;
     g_cfg.key = key("Taser", "Mouse4");
     g_cfg.modifier = key("Modifier", "None");
     GetPrivateProfileStringA("Taser", "OffSeconds", "10", buf, sizeof(buf), ini);
@@ -530,7 +532,7 @@ void FireDart(BYTE* pawn, BYTE* weapon) {
 void __fastcall Hook_Fire(BYTE* weapon, void* edx, int first) {
     bool mine = false;
     __try {
-        mine = g_on && g_pawn && weapon && !Networked() && PTR(weapon, ACTOR_Owner) == g_pawn;
+        mine = g_cfg.enabled && g_on && g_pawn && weapon && !Networked() && PTR(weapon, ACTOR_Owner) == g_pawn;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         mine = false;
     }
@@ -574,7 +576,7 @@ void Update(BYTE* eng) {
         pawn = nullptr;
     }
     bool net = Networked();
-    if (net) pawn = nullptr;  // networked: the fire hook leaves every gun alone
+    if (net || !g_cfg.enabled) pawn = nullptr;  // networked: the fire hook leaves every gun alone
     if (pawn != g_pawn && g_on) {
         g_on = false;  // died, respawned or left the level
         Log("Taser off (player pawn changed)");
@@ -590,7 +592,7 @@ void Update(BYTE* eng) {
     }
 
     bool fg = GameIsForeground();
-    bool down = fg && g_cfg.key && (GetAsyncKeyState(g_cfg.key) & 0x8000);
+    bool down = g_cfg.enabled && fg && g_cfg.key && (GetAsyncKeyState(g_cfg.key) & 0x8000);
     bool mod = !g_cfg.modifier || (GetAsyncKeyState(g_cfg.modifier) & 0x8000);
     bool pressed = down && !g_prevKey && mod;
     g_prevKey = down;

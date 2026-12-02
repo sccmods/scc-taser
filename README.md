@@ -2,7 +2,9 @@
 
 A key that switches your gun to taser darts: a dart shorts out the light it hits for a while.
 
-Co-op: both players need it (it is part of the CO-OP CODE).
+Disabled by default. Enable TASER in the manager before using the toggle key.
+
+Solo only: disabled during a networked session and excluded from the co-op code.
 
 Game versions: retail 1.04 and Ubisoft Connect. On any other version it changes nothing (see its log).
 

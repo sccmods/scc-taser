@@ -520,3 +520,30 @@ da=Gun = dit våbens eget tomme klik, eller et DareStudio-lydnavn.
 ru=Gun = щелчок вашего пустого оружия, или имя звука DareStudio.
 uk=Gun = власне клацання порожньої зброї, або назва звуку DareStudio.
 zh=Gun = 你枪械自身的空膛声，或 DareStudio 音效名。
+
+
+en=ENABLE
+fr=ACTIVER
+it=ATTIVA
+de=AKTIVIEREN
+es=ACTIVAR
+nb=AKTIVER
+nl=INSCHAKELEN
+sv=AKTIVERA
+da=AKTIVÉR
+ru=ВКЛЮЧИТЬ
+uk=УВІМКНУТИ
+zh=启用
+
+en=Turns this mod's effect on.
+fr=Active l'effet de ce mod.
+it=Attiva l'effetto di questa mod.
+de=Schaltet die Mod ein.
+es=Activa el efecto de este mod.
+nb=Slår på effekten av modden.
+nl=Schakelt het effect van deze mod in.
+sv=Slår på moddens effekt.
+da=Slår moddens effekt til.
+ru=Включает эффект этого мода.
+uk=Вмикає дію цього моду.
+zh=开启此模组的效果。
